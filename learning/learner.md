@@ -33,3 +33,4 @@ Object/equals/hashCode, String/regex/generics/wrappers/Optional, packages/enum/r
 - 2026-12-05: started lecture 9 prep. Quiz 2026-12-06: 5 questions, easy to hard.
 - 2026-12-05: covered all 13 steps of lecture-09.md; mock 3.5/5. Weak: override may not add checked exceptions; return-in-finally discards exception. Exercises Ex1, Ex2, Ex4-Ex6 not done (only Ex3).
 - 2026-12-05 end: override+throws rule fixed after two re-checks. Next session: start with a 2-question warm-up on return-in-finally and override throws, then ask how the quiz went.
+- 2026-12-06: before the quiz, did a cheat-sheet review. Then asked about generic wildcards (? extends / ? super, PECS), lecture 5 material; taught with a check question.
