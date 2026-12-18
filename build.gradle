@@ -1,0 +1,49 @@
+plugins {
+    id 'groovy'
+    id 'java'
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+application {
+    mainClass = 'Main'
+}
+
+def contestDirectory = layout.projectDirectory.dir('contest')
+def contestJava = javaToolchains.launcherFor(java.toolchain)
+
+('A'..'J').each { letter ->
+    tasks.register("run${letter}", Exec) {
+        group = 'application'
+        description = "Runs contest task ${letter} with standard input."
+        executable = contestJava.get().executablePath.asFile.absolutePath
+        args contestDirectory.file("${letter}/Main.java").asFile
+        standardInput = System.in
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.apache.groovy:groovy:4.0.28'
+    testImplementation 'org.spockframework:spock-core:2.4-groovy-4.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat = 'full'
+    }
+}
